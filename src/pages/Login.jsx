@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api, errMsg } from "../api";
+import { api, errMsg, passwordProblem } from "../api";
 import { useAuth } from "../AuthContext";
 
 export default function Login() {
@@ -13,6 +13,8 @@ export default function Login() {
   const submit = async (e) => {
     e.preventDefault();
     setErr("");
+    const problem = passwordProblem(form.password);
+    if (problem) return setErr(problem);
     setBusy(true);
     try {
       const { data } = await api.post("/users/signin", form);

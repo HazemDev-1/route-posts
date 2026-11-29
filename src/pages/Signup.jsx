@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api, errMsg } from "../api";
+import { api, errMsg, passwordProblem } from "../api";
 
 export default function Signup() {
   const [f, setF] = useState({
@@ -15,6 +15,8 @@ export default function Signup() {
   const submit = async (e) => {
     e.preventDefault();
     setErr("");
+    const problem = passwordProblem(f.password);
+    if (problem) return setErr(problem);
     if (f.password !== f.rePassword) return setErr("Passwords do not match");
     setBusy(true);
     try {

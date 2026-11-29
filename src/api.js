@@ -11,7 +11,17 @@ api.interceptors.request.use((cfg) => {
 export const errMsg = (e) =>
   e?.response?.data?.message || e?.message || "Something went wrong";
 
-export const listOf = (data, ...keys) => {
+const PASSWORD_RULE = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/;
+
+export const passwordProblem = (pw) => {
+  if (/[^\x20-\x7E]/.test(pw))
+    return "Password has non-English characters. Switch your keyboard to English.";
+  if (!PASSWORD_RULE.test(pw))
+    return "Password needs 8+ characters with an uppercase letter, a lowercase letter, a number and a symbol (#?!@$%^&*-).";
+  return "";
+};
+
+export const listOf =(data, ...keys) => {
   const d = data?.data ?? data;
   for (const k of keys) if (Array.isArray(d?.[k])) return d[k];
   if (Array.isArray(d)) return d;

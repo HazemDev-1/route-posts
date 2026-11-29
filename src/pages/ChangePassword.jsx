@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, errMsg } from "../api";
+import { api, errMsg, passwordProblem } from "../api";
 import { useAuth } from "../AuthContext";
 
 export default function ChangePassword() {
@@ -11,6 +11,8 @@ export default function ChangePassword() {
 
   const submit = async (e) => {
     e.preventDefault();
+    const problem = passwordProblem(f.newPassword);
+    if (problem) return setMsg({ type: "error", text: problem });
     try {
       const { data } = await api.patch("/users/change-password", f);
       const t = data.data?.token || data.token;
